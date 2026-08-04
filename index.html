@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102c27" />
+  <title>Attune — Emotional Intelligence OS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="Attune home"><span class="brand-mark">a</span><span>attune</span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="home"><span>⌂</span> Today</button>
+      <button class="nav-item" data-view="reflect"><span>✦</span> Reflect</button>
+      <button class="nav-item" data-view="patterns"><span>⌁</span> Patterns</button>
+      <button class="nav-item" data-view="connections"><span>◌</span> Connections</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-view="privacy"><span>♢</span> Privacy center</button>
+      <p class="private-note"><span class="lock">●</span> Your space is private by default.</p>
+      <button class="profile" id="profileButton"><span class="avatar">JS</span><span><b>Jordan S.</b><small>Personal space</small></span><span>⌄</span></button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar"><button class="mobile-menu" aria-label="Open menu">☰</button><div class="streak">✦ <b>4 day rhythm</b><span>— small moments count</span></div><div class="header-actions"><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="ask-button" id="openCompanion">Talk it through <span>→</span></button></div></header>
+
+    <section class="view active" id="home">
+      <div class="intro"><p class="eyebrow">TUESDAY, AUGUST 4</p><h1>Good afternoon, Jordan.</h1><p class="lede">Let’s make a little room for what’s here.</p></div>
+      <div class="layout">
+        <div class="primary">
+          <section class="checkin card">
+            <div class="section-heading"><div><p class="eyebrow">A GENTLE CHECK-IN</p><h2>How are you arriving today?</h2></div><button class="text-button" id="skipCheckin">Skip for now</button></div>
+            <div class="feelings" role="group" aria-label="Choose how you feel">
+              <button data-feeling="Heavy" data-score="1"><span>☁</span><b>Heavy</b></button><button data-feeling="Tender" data-score="2"><span>◔</span><b>Tender</b></button><button data-feeling="Steady" data-score="3"><span>◉</span><b>Steady</b></button><button data-feeling="Bright" data-score="4"><span>☼</span><b>Bright</b></button><button data-feeling="Energized" data-score="5"><span>✺</span><b>Energized</b></button>
+            </div>
+            <div class="checkin-detail" id="checkinDetail"><p>There’s no right answer. Notice without needing to fix anything.</p></div>
+          </section>
+          <section class="signal card">
+            <div class="section-heading"><div><p class="eyebrow">YOUR SIGNALS</p><h2>A steadier week, taking shape.</h2></div><span class="status-pill">Private</span></div>
+            <div class="signal-content"><div class="chart-wrap"><div class="chart-labels"><span>Jul 29</span><span>Today</span></div><svg viewBox="0 0 620 150" role="img" aria-label="Wellbeing trend increasing over seven days"><path class="grid" d="M0 120H620M0 75H620M0 30H620"/><path class="area" d="M0 115 C35 99 45 104 80 91 S145 100 176 77 S238 83 270 67 S335 82 365 55 S432 66 457 40 S520 54 550 25 S591 30 620 15 L620 150 L0 150Z"/><path class="line" d="M0 115 C35 99 45 104 80 91 S145 100 176 77 S238 83 270 67 S335 82 365 55 S432 66 457 40 S520 54 550 25 S591 30 620 15"/><circle cx="620" cy="15" r="6"/></svg></div><div class="signal-copy"><span class="trend">↑ 12%</span><p>Your energy has gently lifted since Friday. The sleep rhythm you’re protecting may be helping.</p><button class="text-button" data-view-link="patterns">Explore patterns →</button></div></div>
+          </section>
+          <section class="prompt card"><div class="prompt-icon">✦</div><div><p class="eyebrow">A MOMENT TO REFLECT</p><h2>What would feel like enough today?</h2><p>A few words can make space for what matters.</p><button class="quiet-button" data-view-link="reflect">Begin a reflection <span>→</span></button></div></section>
+        </div>
+        <aside class="right-rail"><section class="ritual card"><p class="eyebrow">YOUR RHYTHM</p><h3>One small practice</h3><div class="ritual-body"><span>◐</span><p><b>90-second reset</b><br>Exhale a little longer than you inhale.</p></div><button class="outline-button" id="startReset">Start now <span>→</span></button></section><section class="privacy-brief"><span>♢</span><div><b>Designed around your agency.</b><p>Attune never shares your individual data. <button data-view-link="privacy">See your controls</button></p></div></section></aside>
+      </div>
+    </section>
+
+    <section class="view" id="reflect"><div class="page-title"><p class="eyebrow">PRIVATE JOURNAL</p><h1>Make space for the real thing.</h1><p class="lede">A few unfiltered words are enough. This stays in your personal vault.</p></div><section class="journal card"><label for="journalEntry">What’s asking for your attention?</label><textarea id="journalEntry" placeholder="Start wherever you are…"></textarea><div class="journal-footer"><span id="saveState">Only stored on this device</span><button class="ask-button" id="saveJournal">Save reflection <span>→</span></button></div></section><section class="reflection-prompts"><button>What am I carrying that isn’t mine?</button><button>Where did I feel most like myself today?</button><button>What support would help right now?</button></section></section>
+
+    <section class="view" id="patterns"><div class="page-title"><p class="eyebrow">YOUR PATTERNS</p><h1>Notice, don’t judge.</h1><p class="lede">Your signals are suggestions—not a diagnosis or a score.</p></div><div class="metrics"><section class="metric card"><span>◒</span><p>Sleep rhythm</p><h2>7h 24m</h2><small>↑ 34 min from last week</small></section><section class="metric card"><span>⌁</span><p>Restorative moments</p><h2>4</h2><small>Across the last 7 days</small></section><section class="metric card"><span>◉</span><p>Check-in rhythm</p><h2>4 days</h2><small>Consistency, not perfection</small></section></div><section class="card insight"><div class="insight-glyph">✺</div><div><p class="eyebrow">A POSSIBLE CONNECTION</p><h2>You tend to feel steadier after an earlier wind-down.</h2><p>On the 3 evenings you protected a screen-free half hour, your next-day check-ins were more grounded. Is that worth trying again tonight?</p><div class="insight-actions"><button class="quiet-button" id="tryExperiment">Try this tonight</button><button class="text-button" id="dismissInsight">Not for me</button></div></div></section><p class="data-note">These are simulated prototype signals. Connect only the sources you choose in Privacy center.</p></section>
+
+    <section class="view" id="connections"><div class="page-title"><p class="eyebrow">YOUR SUPPORT CIRCLE</p><h1>You don’t have to hold it alone.</h1><p class="lede">Save the people and resources you might want when things feel hard.</p></div><section class="support-grid"><div class="card support-card"><span class="support-icon">♡</span><h2>Your people</h2><p>Keep a small circle close at hand. Attune never contacts anyone without your clear action.</p><button class="quiet-button" id="addPerson">Add a person</button><div id="peopleList" class="people-list"></div></div><div class="card support-card warm"><span class="support-icon">☏</span><h2>Need immediate support?</h2><p>If you may hurt yourself or someone else, call or text <b>988</b> in the U.S. and Canada, or contact local emergency services.</p><a href="https://988lifeline.org/" target="_blank" rel="noopener" class="outline-button">Find crisis support ↗</a></div></section><p class="safety-copy">Attune is a wellness tool, not emergency care, diagnosis, or treatment. A companion can offer reflection and coping ideas, but it cannot replace a licensed professional.</p></section>
+
+    <section class="view" id="privacy"><div class="page-title"><p class="eyebrow">PRIVACY CENTER</p><h1>You are in control.</h1><p class="lede">Your data belongs to you. Choose what Attune can use, and change your mind anytime.</p></div><section class="privacy-card card"><div class="privacy-header"><div><h2>Your personal vault</h2><p>Journal entries and check-ins remain on this device in this prototype.</p></div><span class="status-pill">Encrypted by design</span></div><div class="consents"><label class="consent"><span><b>Use check-ins for personal patterns</b><small>Turns private reflections into on-device trends.</small></span><input type="checkbox" checked><i></i></label><label class="consent"><span><b>Use simulated sleep signals</b><small>Demo data only. No device is connected.</small></span><input type="checkbox" id="sleepConsent"><i></i></label><label class="consent"><span><b>Share anonymized product metrics</b><small>Off by default. Never includes journal text or identity.</small></span><input type="checkbox"><i></i></label></div><div class="privacy-actions"><button class="outline-button" id="exportData">Export my data</button><button class="danger-button" id="deleteData">Delete local data</button></div></section><section class="governance"><div><span>♢</span><h3>No employer access</h3><p>This individual plan has no organization connected. Your personal signals are not visible to an employer.</p></div><div><span>✓</span><h3>Human support has boundaries</h3><p>Any future clinical connection requires separate, explicit consent.</p></div><div><span>○</span><h3>Always explainable</h3><p>We show why a pattern is surfaced and let you dismiss it.</p></div></section></section>
+  </main>
+
+  <div class="modal-backdrop" id="companionModal" aria-hidden="true"><section class="companion-modal" role="dialog" aria-modal="true" aria-label="Attune companion"><button class="close-modal" id="closeCompanion" aria-label="Close">×</button><p class="eyebrow">ATTUNE COMPANION · PRIVATE</p><h2>What feels most present?</h2><div class="conversation" id="conversation"><div class="bot-message">I’m here to help you slow down and notice. I’m not a clinician or crisis service—but we can take one small next step together.</div></div><div class="quick-replies"><button>I feel overwhelmed</button><button>I need to reset</button><button>I want to reflect</button></div><form id="companionForm"><input id="companionInput" autocomplete="off" placeholder="Share a thought…"/><button aria-label="Send">↑</button></form><p class="modal-safety">In immediate danger? Call or text <b>988</b> (U.S./Canada) or local emergency services.</p></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
