@@ -3,3 +3,9 @@ uploads/
 .env
 .env.*
 !.env.example
+# Build and package artifacts
+node_modules/
+.next/
+.npm/
+.config/
+*.tsbuildinfo

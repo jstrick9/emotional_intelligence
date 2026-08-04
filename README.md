@@ -1,52 +1,57 @@
 # Attune — Emotional Intelligence OS
 
-A privacy-first, individual-focused MVP for emotional self-awareness and gentle, evidence-informed reflection.
+A privacy-first emotional wellness product foundation. The current build is a **wellness-only private-beta foundation**, not a medical device, therapy service, diagnosis, treatment, or emergency service.
 
-> **Prototype notice:** This app is a wellness experience—not a medical device, therapy, diagnosis, treatment, or emergency service. It intentionally uses simulated signals and stores user-created prototype data locally in the browser.
+## Foundation architecture
 
-## What’s included
+- **Web:** Next.js 15, React 19, TypeScript, App Router
+- **Identity:** Supabase Auth, passwordless email magic links
+- **Database:** Supabase PostgreSQL with migrations, profile and consent-receipt tables, and Row Level Security
+- **Data boundary:** account and consent infrastructure only. Journal, check-in, support-circle, wearable, calendar, employer, clinician, and conversation data are **not sent to or stored on the server**.
+- **Deployment target:** Vercel + Supabase
 
-- Daily emotional check-in with locally saved history
-- Private reflection journal, stored only in browser local storage
-- Simulated wellbeing-pattern dashboard with transparent explanations
-- A bounded AI-companion interaction prototype with safety language
-- Support circle and crisis-resource guidance
-- Privacy Center with consent controls, local data export, and deletion
-- Responsive, dependency-free UI
+## Local reflection prototype
 
-## Product principles embedded in the MVP
+The previous local-only reflection experience is preserved at `/legacy/` (or `http://localhost:3000/legacy/` in development). It has no backend connection and keeps its prototype data in browser local storage.
 
-1. **Agency by default** — Individual data is private; every optional use is visible and controllable.
-2. **No covert surveillance** — No real wearable, calendar, communication, employer, or clinician connection is implemented.
-3. **Explainable insights** — Pattern language is tentative and includes rationale; users can dismiss suggestions.
-4. **Clear clinical boundaries** — The interface states it is not care or crisis response, and points to 988 for immediate U.S./Canada support.
-5. **Minimize data** — This static MVP has no backend and uses browser `localStorage` only.
-
-## Run locally
-
-No installation is required. Open `index.html` in a browser, or serve the directory:
+## Local development
 
 ```bash
-python3 -m http.server 8080
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-Then open `http://localhost:8080`.
+Open `http://localhost:3000`. The site runs in a safe setup mode without Supabase variables; magic-link authentication activates only after valid environment values are set.
 
-## Quality and safety audit
+### Configure Supabase
 
-See [QA_AUDIT.md](QA_AUDIT.md) for the module-by-module review, implemented hardening work, deliberate scope boundaries, and prioritized production requirements.
+1. Create a Supabase project and copy its Project URL and anon key into `.env.local`.
+2. In Supabase Authentication settings, add `http://localhost:3000/auth/callback` and your production callback URL to redirect allow-lists.
+3. Run `supabase/migrations/20260804_foundation.sql` in the Supabase SQL Editor (or through the Supabase CLI).
+4. Configure a production SMTP provider before inviting beta users; default email delivery is rate-limited.
+5. Set `NEXT_PUBLIC_APP_URL` to the canonical Vercel URL in production.
 
-## Suggested production roadmap
+Never expose a Supabase service-role key in `NEXT_PUBLIC_*` variables or client code.
 
-Before real-world deployment, do **not** treat this prototype as a production mental-health product. Prioritize:
+## Tests and checks
 
-- Independent clinical and legal review; safety policy, audit process, and incident response
-- Crisis detection/escalation design validated by licensed clinicians
-- Threat modeling, encryption, data minimization, retention/deletion, consent records, and access controls
-- Applicable privacy, consumer-protection, health-data, accessibility, and state AI-therapy requirements
-- Explicit integration consent and a user-controlled data vault—not passive collection by default
-- Rigorous evaluation for bias, harmful outputs, and outcomes before any AI companion is presented as therapeutic
+```bash
+npm run typecheck
+npm run build
+```
 
-## Repository
+`GET /api/health` provides a no-store health response and reports whether auth is configured. It never reports secrets or user data.
 
-The requested remote is: `https://github.com/jstrick9/emotional_intelligence`
+## Vercel deployment
+
+1. Import this repository into Vercel.
+2. Add the three variables in `.env.example` to Preview and Production as appropriate.
+3. Set the production redirect URL in Supabase Auth.
+4. Deploy. Vercel will run `npm run build`.
+
+## Security, privacy, and clinical boundaries
+
+The included database schema uses RLS so users can access only their own profile and consent records. This alone is **not** sufficient for handling sensitive health data. Before cloud-syncing any journal, check-in, or other wellness content, complete threat modeling, encryption/key-management design, retention/deletion policies, vendor review, accessibility review, legal/privacy review, clinical safety governance, incident response, and independent security testing.
+
+See [QA_AUDIT.md](QA_AUDIT.md) for the prior frontend audit. See [FOUNDATION_REVIEW.md](FOUNDATION_REVIEW.md) for full-stack architecture findings and implementation boundaries.
