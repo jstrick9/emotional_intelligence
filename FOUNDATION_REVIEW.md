@@ -6,7 +6,7 @@
 
 | Area | Risk / gap identified | Delivered now | Required before production expansion |
 |---|---|---|---|
-| Identity | Static MVP had no identity boundary. | Magic-link auth routes and Supabase SSR client boundary. Login is disabled without valid environment configuration. | SMTP, rate limits, redirect allow-list review, abuse controls, account recovery/support policy. |
+| Identity | Static MVP had no identity boundary. | Magic-link auth routes and Supabase SSR client boundary; self-service account creation is disabled for closed beta. Login is disabled without valid environment configuration. | SMTP, rate limits, redirect allow-list review, abuse controls, account recovery/support policy. |
 | Database | No persistent ownership or consent model. | PostgreSQL migration for profiles and immutable-style consent receipts; RLS is enabled and restrictive. | Backup/restore, migration CI, retention schedule, audited deletion workflow, database access review. |
 | Sensitive content | Browser local storage is not appropriate for cross-device protected health data. | Explicitly excluded from server schema and APIs. | Approved data classification, threat model, encryption/key management, user consent, clinical/legal review, pen test. |
 | API | No operational health contract. | `/api/health` with no-store response and no sensitive output. | Structured logging/redaction, metrics, rate limiting, alerting, authenticated API contracts. |

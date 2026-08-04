@@ -31,6 +31,7 @@ Open `http://localhost:3000`. The site runs in a safe setup mode without Supabas
 3. Run `supabase/migrations/20260804_foundation.sql` in the Supabase SQL Editor (or through the Supabase CLI).
 4. Configure a production SMTP provider before inviting beta users; default email delivery is rate-limited.
 5. Set `NEXT_PUBLIC_APP_URL` to the canonical Vercel URL in production.
+6. This is a **closed beta**: invite approved test users in Supabase Auth. The app uses `shouldCreateUser: false`, so self-service login does not create accounts.
 
 Never expose a Supabase service-role key in `NEXT_PUBLIC_*` variables or client code.
 
