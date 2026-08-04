@@ -1,0 +1,5 @@
+# Local credentials and user-provided files
+uploads/
+.env
+.env.*
+!.env.example

@@ -32,6 +32,10 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080`.
 
+## Quality and safety audit
+
+See [QA_AUDIT.md](QA_AUDIT.md) for the module-by-module review, implemented hardening work, deliberate scope boundaries, and prioritized production requirements.
+
 ## Suggested production roadmap
 
 Before real-world deployment, do **not** treat this prototype as a production mental-health product. Prioritize:
