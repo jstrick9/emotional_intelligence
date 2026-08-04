@@ -12,7 +12,7 @@ A privacy-first emotional wellness product foundation. The current build is a **
 
 ## Local reflection prototype
 
-The previous local-only reflection experience is preserved at `/legacy/` (or `http://localhost:3000/legacy/` in development). It has no backend connection and keeps its prototype data in browser local storage.
+The previous local-only reflection experience is preserved at `/legacy/index.html` (or `http://localhost:3000/legacy/index.html` in development). It has no backend connection and keeps its prototype data in browser local storage.
 
 ## Local development
 
