@@ -28,7 +28,7 @@ Open `http://localhost:3000`. The site runs in a safe setup mode without Supabas
 
 1. Create a Supabase project and copy its Project URL and anon key into `.env.local`.
 2. In Supabase Authentication settings, add `http://localhost:3000/auth/callback` and your production callback URL to redirect allow-lists.
-3. Run `supabase/migrations/20260804_foundation.sql` in the Supabase SQL Editor (or through the Supabase CLI).
+3. Run both SQL files in `supabase/migrations/` in filename order through the Supabase SQL Editor (or Supabase CLI).
 4. Configure a production SMTP provider before inviting beta users; default email delivery is rate-limited.
 5. Set `NEXT_PUBLIC_APP_URL` to the canonical Vercel URL in production.
 6. This is a **closed beta**: invite approved test users in Supabase Auth. The app uses `shouldCreateUser: false`, so self-service login does not create accounts.

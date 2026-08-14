@@ -11,7 +11,7 @@ This runbook deliberately keeps wellness content local-only. It configures accou
 
 ## 1. Apply database migration
 
-Preferred: Supabase Dashboard → **SQL Editor** → New query → paste/run `supabase/migrations/20260804_foundation.sql`.
+Preferred: Supabase Dashboard → **SQL Editor** → New query → run both migration files in `supabase/migrations/` in filename order.
 
 Alternative from a trusted local machine:
 
